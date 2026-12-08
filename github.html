@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>determine (determine123) · GitHub</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --border: #d0d7de;
+    --border-muted: #d8dee4;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --link: #0969da;
+    --btn-bg: #f6f8fa;
+    --btn-hover: #f3f4f6;
+    --header-bg: #ffffff;
+    --shadow: 0 1px 0 rgba(31,35,40,.04);
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  svg.octicon { fill: currentColor; vertical-align: text-bottom; flex: none; }
+
+  .site-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .site-header .logo { color: #1f2328; display: flex; align-items: center; }
+  .header-search {
+    flex: 1;
+    max-width: 420px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    padding: 5px 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .header-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; font-weight: 600; font-size: 13px; }
+  .header-nav a { color: var(--text); }
+  .header-nav a:hover { color: var(--link); text-decoration: none; }
+  .avatar-sm { width: 24px; height: 24px; border-radius: 50%; display: block; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 24px 24px 0; }
+
+  .profile-header { display: flex; gap: 24px; align-items: flex-start; padding-bottom: 16px; }
+  .avatar-lg {
+    width: 148px; height: 148px; border-radius: 50%;
+    border: 1px solid rgba(31,35,40,.15); background: var(--surface); flex: none;
+  }
+  .profile-main { flex: 1; min-width: 0; }
+  .profile-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .profile-title h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -.5px; }
+  .profile-title .type-badge { color: var(--text-muted); font-size: 16px; font-weight: 300; }
+  .profile-bio { font-size: 15px; margin: 6px 0 14px; max-width: 760px; }
+  .profile-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-muted); font-size: 13px; align-items: center; }
+  .profile-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .follow-btn {
+    border: 1px solid var(--border); background: var(--btn-bg); border-radius: var(--radius);
+    padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--text);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .follow-btn:hover { background: var(--btn-hover); }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 8px 0 24px; overflow-x: auto; }
+  .tab {
+    padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent;
+    color: var(--text); font-size: 14px; white-space: nowrap; cursor: pointer;
+    background: none; border-top: 0; border-left: 0; border-right: 0; font-family: inherit;
+  }
+  .tab:hover { color: var(--link); }
+  .tab.active { font-weight: 600; border-bottom-color: #fd8c73; }
+  .tab .counter { background: rgba(175,184,193,.2); border-radius: 20px; padding: 1px 7px; font-size: 12px; margin-left: 5px; color: var(--text); }
+
+  .content-grid { display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 24px; }
+  .sidebar { min-width: 0; }
+  .side-section { margin-bottom: 28px; }
+  .side-section h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .side-section p { margin: 0 0 8px; color: var(--text-muted); }
+  .side-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .side-links a { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+
+  .main-column { min-width: 0; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .section-head .link-all { font-size: 12px; }
+
+  .pinned-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-bottom: 28px; }
+  .repo-card {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+    background: var(--surface); display: flex; flex-direction: column; min-height: 150px; box-shadow: var(--shadow);
+  }
+  .repo-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .repo-card-head .repo-name { font-weight: 600; font-size: 16px; color: var(--link); }
+  .visibility { font-size: 11px; line-height: 18px; border: 1px solid var(--border); border-radius: 20px; padding: 0 7px; color: var(--text-muted); }
+  .repo-card p { color: var(--text-muted); margin: 0 0 auto; font-size: 13px; }
+  .repo-card-foot { display: flex; align-items: center; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+  .repo-card-foot span, .repo-card-foot a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); }
+  .repo-card-foot a:hover { color: var(--link); }
+  .lang-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.1); }
+
+  .repo-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .find-input { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 6px 10px; min-width: 220px; font-family: inherit; font-size: 13px; color: var(--text); }
+  .find-input:focus { outline: 2px solid #0969da55; border-color: var(--link); }
+  .filter-chip { border: 1px solid var(--border); background: var(--btn-bg); border-radius: var(--radius); padding: 6px 10px; font-size: 12px; color: var(--text); cursor: pointer; font-family: inherit; }
+  .filter-chip:hover, .filter-chip.active { background: #ddf4ff; border-color: #54aeff; color: #0550ae; }
+  .repo-list { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .repo-row {
+    display: grid; grid-template-columns: minmax(180px,2fr) minmax(160px,3fr) 110px 90px 130px;
+    gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border-muted); font-size: 13px;
+  }
+  .repo-row:last-child { border-bottom: 0; }
+  .repo-row:hover { background: #f6f8fa; }
+  .repo-row .name { font-weight: 600; font-size: 15px; color: var(--link); display: flex; align-items: center; gap: 8px; }
+  .repo-row .desc { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .repo-row .stat { color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+  .repo-row .lang { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+  .repo-row .updated { color: var(--text-muted); font-size: 12px; }
+  .empty-state { padding: 28px; text-align: center; color: var(--text-muted); display: none; }
+
+  .contributions { margin: 30px 0 12px; }
+  .contrib-note { color: var(--text-muted); font-size: 12px; margin: 0 0 14px; }
+  .contrib-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .contrib-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 6px 16px; }
+  .contrib-card h3 { font-size: 14px; font-weight: 600; margin: 10px 0 6px; display: flex; align-items: center; gap: 8px; }
+  .contrib-item { padding: 10px 0; border-bottom: 1px solid var(--border-muted); }
+  .contrib-item:last-child { border-bottom: 0; }
+  .contrib-repo { color: var(--text-muted); font-size: 12px; margin-bottom: 2px; }
+  .contrib-title { font-size: 13px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+  .contrib-title a { flex: 1; }
+  .state { font-size: 11px; border: 1px solid; border-radius: 20px; padding: 0 7px; line-height: 18px; flex: none; }
+  .state.open { color: #1a7f37; border-color: #1a7f37aa; background: #dafbe1; }
+  .state.closed { color: #8250df; border-color: #8250dfaa; background: #fbefff; }
+
+  .language-section { margin: 30px 0 40px; }
+  .lang-bar { height: 8px; border-radius: 6px; overflow: hidden; display: flex; background: var(--border-muted); margin-bottom: 12px; }
+  .lang-bar span { display: block; height: 100%; }
+  .lang-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; }
+  .lang-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-legend b { font-weight: 600; }
+
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 32px 24px; color: var(--text-muted); font-size: 12px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-brand { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+  .footer-nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .footer-nav a { color: var(--link); }
+
+  @media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+    .contrib-grid { grid-template-columns: 1fr; }
+    .repo-row { grid-template-columns: minmax(140px,2fr) minmax(120px,3fr) 80px 70px; }
+    .repo-row .updated { display: none; }
+  }
+  @media (max-width: 640px) {
+    .site-header { padding: 12px 16px; }
+    .header-nav span.nav-text { display: none; }
+    .container { padding: 16px 16px 0; }
+    .profile-header { gap: 14px; }
+    .avatar-lg { width: 88px; height: 88px; }
+    .profile-title h1 { font-size: 22px; }
+    .pinned-grid { grid-template-columns: 1fr; }
+    .repo-row { grid-template-columns: 1fr auto auto; }
+    .repo-row .desc, .repo-row .lang { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.99 7.99 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"/></symbol>
+  <symbol id="i-repo" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 16 16"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.328a2.25 2.25 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm-2.5 9.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 1 4 0 2 2 0 0 1-4 0ZM4 3.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0ZM2.5 14a.5.5 0 0 1-.5-.5v-1a3.5 3.5 0 0 1 3.5-3.5h5A3.5 3.5 0 0 1 14 12.5v1a.5.5 0 0 1-1 0v-1a2.5 2.5 0 0 0-2.5-2.5h-5A2.5 2.5 0 0 0 3 12.5v1a.5.5 0 0 1-.5.5Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.501a2 2 0 0 1-2.83 0l-.75-.75a.75.75 0 1 0-1.06 1.06l.75.75a3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25Zm-.55 8.45a.75.75 0 0 0 1.06-1.06l-1.25-1.25a2 2 0 1 1 2.83-2.83l2.5 2.5a2 2 0 0 1 0 2.83l-.75.75a.75.75 0 1 0 1.06 1.06l.75-.75a3.5 3.5 0 0 0 0-4.95l-2.5-2.5a3.5 3.5 0 0 0-4.95 4.95l1.25 1.25Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 4.061v8.189c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V4.061L8 8.931 1.5 4.061Zm.25-.561L8 7.569l6.25-4.069a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M10.44 0 16 5.56l-1.32 1.31-.73-.72-3.13 3.13.28 3.9-.83.82-3.02-3.02-4.38 4.38L2.24 14l4.38-4.38-3.02-3.02.82-.83 3.9.28 3.13-3.13-.72-.73L10.44 0ZM5.33 8.67l2 2-2.4 2.4-.6-.6 2.4-2.4-.7-.7-2.4 2.4-.6-.6 4.3-4.3.6.6-2.4 2.4Z"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 16 16"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <a class="logo" href="https://github.com" aria-label="Homepage"><svg class="octicon" width="32" height="32"><use href="#i-mark"/></svg></a>
+  <div class="header-search"><svg class="octicon" width="16" height="16"><use href="#i-search"/></svg> Type <kbd>/</kbd> to search</div>
+  <nav class="header-nav">
+    <a href="#contributions">Pull requests</a>
+    <a href="#contributions">Issues</a>
+    <a href="#pinned">Marketplace</a>
+    <a href="#repositories">Explore</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="profile-header">
+    <img class="avatar-lg" src="https://avatars.githubusercontent.com/u/182319045?v=4" alt="determine avatar">
+    <div class="profile-main">
+      <div class="profile-title">
+        <h1>determine</h1>
+        <span class="type-badge">determine123</span>
+        <button class="follow-btn" type="button" id="followBtn"><svg class="octicon" width="16" height="16"><use href="#i-people"/></svg> Follow</button>
+      </div>
+      <p class="profile-bio">AI Infra · LLM Agents · Developer Tools | Building evidence-first AI systems and open-source projects</p>
+      <div class="profile-meta">
+        <span><svg class="octicon" width="16" height="16"><use href="#i-link"/></svg><a href="https://determine123.github.io/determine.github.io/" target="_blank" rel="noopener">determine123.github.io/determine.github.io</a></span>
+        <span><svg class="octicon" width="16" height="16"><use href="#i-mail"/></svg><a href="mailto:determine@sjtu.edu.cn">determine@sjtu.edu.cn</a></span>
+        <span>SJTU · CDUT · Shanghai, China</span>
+        <span><svg class="octicon" width="16" height="16"><use href="#i-people"/></svg><strong>7</strong> followers · <strong>3</strong> following</span>
+        <span>Joined September 21, 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-target="pinned">Overview</button>
+    <button class="tab" data-target="repositories">Repositories <span class="counter">28</span></button>
+    <button class="tab" data-target="contributions">Contributions</button>
+    <button class="tab" data-target="pinned">Projects</button>
+    <button class="tab" data-target="repositories">Packages</button>
+  </nav>
+
+  <div class="content-grid">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-section">
+        <h2>Highlights</h2>
+        <p>Open-source projects, agent tooling and community contributions — evidence first.</p>
+      </div>
+      <div class="side-section">
+        <h2>Activity</h2>
+        <p><strong>28</strong> repositories shown</p>
+        <p><strong>58</strong> pull requests authored</p>
+        <p><strong>8</strong> issues authored</p>
+      </div>
+      <div class="side-section">
+        <h2>Links</h2>
+        <ul class="side-links">
+          <li><a href="https://github.com/determine123" target="_blank" rel="noopener"><svg class="octicon" width="16" height="16"><use href="#i-mark"/></svg> GitHub profile</a></li>
+          <li><a href="https://determine123.github.io/determine.github.io/" target="_blank" rel="noopener"><svg class="octicon" width="16" height="16"><use href="#i-link"/></svg> Academic homepage</a></li>
+          <li><a href="mailto:determine@sjtu.edu.cn"><svg class="octicon" width="16" height="16"><use href="#i-mail"/></svg> Contact</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <section id="pinned">
+        <div class="section-head">
+          <h2>Pinned</h2>
+          <a class="link-all" href="#repositories">View all repositories</a>
+        </div>
+        <div class="pinned-grid" id="pinnedGrid"></div>
+      </section>
+
+      <section id="repositories">
+        <div class="section-head">
+          <h2>Repositories</h2>
+          <div class="repo-controls">
+            <input id="repoSearch" class="find-input" type="search" placeholder="Find a repository…" aria-label="Find a repository">
+            <button class="filter-chip active" data-lang="all" type="button">All</button>
+            <button class="filter-chip" data-lang="Python" type="button">Python</button>
+            <button class="filter-chip" data-lang="JavaScript" type="button">JavaScript</button>
+            <button class="filter-chip" data-lang="HTML" type="button">HTML</button>
+            <button class="filter-chip" data-lang="Dart" type="button">Dart</button>
+            <button class="filter-chip" data-lang="Java" type="button">Java</button>
+          </div>
+        </div>
+        <div class="repo-list" id="repoList"></div>
+        <div class="empty-state" id="emptyState">No repositories match your search.</div>
+        <p style="color:var(--text-muted);font-size:12px;margin:8px 0 0;">Showing <span id="shownCount">20</span> of 28 repositories</p>
+      </section>
+
+      <section class="contributions" id="contributions">
+        <div class="section-head">
+          <h2>Contributions</h2>
+          <span class="contrib-note" style="margin:0;">Projects where I opened a pull request or issue</span>
+        </div>
+        <div class="contrib-grid">
+          <div class="contrib-card">
+            <h3><svg class="octicon" width="16" height="16"><use href="#i-pr"/></svg> Pull requests <span class="counter">11 of 58</span></h3>
+            <div id="prList"></div>
+          </div>
+          <div class="contrib-card">
+            <h3><svg class="octicon" width="16" height="16"><use href="#i-issue"/></svg> Issues <span class="counter">6 of 8</span></h3>
+            <div id="issueList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="language-section">
+        <div class="section-head"><h2>Top languages</h2></div>
+        <div class="lang-bar" id="langBar">
+          <span style="background:#3572A5;width:35.7%"></span>
+          <span style="background:#f1e05a;width:28.6%"></span>
+          <span style="background:#ededed;width:14.3%"></span>
+          <span style="background:#e34c26;width:10.7%"></span>
+          <span style="background:#00B4AB;width:3.6%"></span>
+          <span style="background:#b07219;width:3.6%"></span>
+          <span style="background:#563d7c;width:3.6%"></span>
+        </div>
+        <div class="lang-legend">
+          <span><i class="lang-dot" style="background:#3572A5"></i><b>Python 35.7%</b></span>
+          <span><i class="lang-dot" style="background:#f1e05a"></i><b>JavaScript 28.6%</b></span>
+          <span><i class="lang-dot" style="background:#ededed"></i><b>Other 14.3%</b></span>
+          <span><i class="lang-dot" style="background:#e34c26"></i><b>HTML 10.7%</b></span>
+          <span><i class="lang-dot" style="background:#00B4AB"></i><b>Dart 3.6%</b></span>
+          <span><i class="lang-dot" style="background:#b07219"></i><b>Java 3.6%</b></span>
+          <span><i class="lang-dot" style="background:#563d7c"></i><b>CSS 3.6%</b></span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><svg class="octicon" width="24" height="24"><use href="#i-mark"/></svg> © 2026 GitHub, Inc.</div>
+    <nav class="footer-nav">
+      <a href="#pinned">Terms</a><a href="#pinned">Privacy</a><a href="#pinned">Security</a>
+      <a href="#pinned">Status</a><a href="#pinned">Docs</a><a href="#pinned">Contact</a>
+      <a href="#pinned">Manage cookies</a><a href="#pinned">Do not share my personal information</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* 所有数据来自 GitHub 账号 determine123（截至 2026-12-08）。替换数组即可更新页面。 */
+const PROJECTS = [
+  { name:"sjtu-canvas-reminder", desc:"SJTU Canvas 签到提醒：Edge 扩展、可视化 ZBar 扫码、自动签到、课程监控与课前提醒", lang:"JavaScript", stars:"5", forks:"0", updated:"Updated today", pinned:true, url:"https://github.com/determine123/sjtu-canvas-reminder" },
+  { name:"react-agent", desc:"No description provided.", lang:"Python", stars:"2", forks:"0", updated:"Updated 26 days ago", pinned:true, url:"https://github.com/determine123/react-agent" },
+  { name:"sjtu-lab-safety-learning-assistant", desc:"SJTU 实验室安全教育学习辅助浏览器扩展", lang:"JavaScript", stars:"2", forks:"0", updated:"Updated last month", pinned:true, url:"https://github.com/determine123/sjtu-lab-safety-learning-assistant" },
+  { name:"SJTU-SAA-Graduate-Resources", desc:"上海交通大学航空航天学院研究生学习资料整理：课程导航、公开资源索引与个人学习成果，逐项审阅收录。", lang:"Python", stars:"1", forks:"0", updated:"Updated 25 days ago", pinned:false, url:"https://github.com/determine123/SJTU-SAA-Graduate-Resources" },
+  { name:"CDUT-Application", desc:"成都理工大学飞跃手册：考研、推免、留学、就业与真实经验", lang:"Python", stars:"1", forks:"0", updated:"Updated today", pinned:false, url:"https://github.com/determine123/CDUT-Application" },
+  { name:"CDUT-Survival-Guide", desc:"成都理工大学生存指南：学业、转专业、校园生活与毕业规划", lang:"Python", stars:"1", forks:"0", updated:"Updated 25 days ago", pinned:false, url:"https://github.com/determine123/CDUT-Survival-Guide" },
+  { name:"CompanyAgent-INTERCITY-HACK-2026", desc:"No description provided.", lang:"Python", stars:"1", forks:"0", updated:"Updated 16 days ago", pinned:false, url:"https://github.com/determine123/CompanyAgent-INTERCITY-HACK-2026" },
+  { name:"rd-efficiency-daily-assistant", desc:"面向研发团队的技术日报生成助手，支持 Git 提交分析、行业新闻筛选、证据追溯和规则校验。", lang:"Python", stars:"1", forks:"0", updated:"Updated 26 days ago", pinned:false, url:"https://github.com/determine123/rd-efficiency-daily-assistant" },
+  { name:"determine.github.io", desc:"Personal academic homepage of determine", lang:"HTML", stars:"1", forks:"0", updated:"Updated 3 months ago", pinned:false, url:"https://github.com/determine123/determine.github.io" },
+  { name:"flagos-s2-track1", desc:"FlagOS S2 赛道一 团队协作仓库", lang:"Python", stars:"1", forks:"0", updated:"Updated 2 months ago", pinned:false, url:"https://github.com/determine123/flagos-s2-track1" },
+  { name:"shuiyuan-flow", desc:"源流 Shuiyuan Flow：参考 fluxdo 的水源社区非官方 Flutter 五端离线 MVP；真实社区接入待许可", lang:"Dart", stars:"1", forks:"0", updated:"Updated last month", pinned:false, url:"https://github.com/determine123/shuiyuan-flow" },
+  { name:"aureum-creation-hub", desc:"AUREUM creation sharing hub on Monad", lang:"JavaScript", stars:"1", forks:"0", updated:"Updated last month", pinned:false, url:"https://github.com/determine123/aureum-creation-hub" },
+  { name:"SJTU_SignIn_Monitor", desc:"Canvas attendance monitor and click-activated Edge extension", lang:"JavaScript", stars:"1", forks:"0", updated:"Updated last month", pinned:false, url:"https://github.com/determine123/SJTU_SignIn_Monitor" },
+  { name:"decade-teaser", desc:"DECADE - documentary-style life simulation teaser", lang:"JavaScript", stars:"0", forks:"0", updated:"Updated 8 days ago", pinned:false, url:"https://github.com/determine123/decade-teaser" },
+  { name:"LifeMemory-Android", desc:"Local-first Android journal with four daily recaps, offline transcription, speaker labels and source-linked memories.", lang:"Java", stars:"0", forks:"1", updated:"Updated last month", pinned:false, url:"https://github.com/determine123/LifeMemory-Android" },
+  { name:"AI-Infra-study", desc:"init to record my learning path of AI Infra, especially on inference.", lang:"JavaScript", stars:"0", forks:"0", updated:"Updated 25 days ago", pinned:false, url:"https://github.com/determine123/AI-Infra-study" },
+  { name:"imds-compliance-workflow", desc:"Independent IMDS data-review workflow demo: Python API, Excel evidence, Power Automate and optional SharePoint integration.", lang:"Python", stars:"0", forks:"0", updated:"Updated 2 months ago", pinned:false, url:"https://github.com/determine123/imds-compliance-workflow" },
+  { name:"hupiao-treehole-app", desc:"Hupiao anonymous community: Android/iOS client, Python API and beta feedback.", lang:"Python", stars:"0", forks:"0", updated:"Updated last month", pinned:false, url:"https://github.com/determine123/hupiao-treehole-app" },
+  { name:"SAI-Community", desc:"SAI Community local deployment improvements", lang:"HTML", stars:"0", forks:"0", updated:"Updated 2 months ago", pinned:false, url:"https://github.com/determine123/SAI-Community" },
+  { name:"jAutoVenue", desc:"SJTU sports venue manual booking assistant Edge extension", lang:"JavaScript", stars:"0", forks:"0", updated:"Updated 2 months ago", pinned:false, url:"https://github.com/determine123/jAutoVenue" }
+];
+
+const PULL_REQUESTS = [
+  { repo:"deepseek-ai/DeepInfer", num:166, title:"Release NUMA binding masks on success and failure", state:"open" },
+  { repo:"deepseek-ai/DeepInfer", num:86, title:"Discard failed benchmark imports before retrying", state:"open" },
+  { repo:"deepseek-ai/DeepInfer", num:84, title:"Ignore thinking-section answers when scoring GPQA", state:"open" },
+  { repo:"deepseek-ai/DeepSeek-Coder", num:722, title:"Decode evaluation JSONL consistently as UTF-8", state:"open" },
+  { repo:"LearningCircuit/local-deep-research", num:8645, title:"fix: handle orphaned and mixed-case think tags linearly", state:"open" },
+  { repo:"InfiniTensor/InfiniOps", num:1064, title:"[2026秋季][1-1] determine123", state:"open" },
+  { repo:"datawhalechina/handy-multi-agent", num:18, title:"fix: avoid UnboundLocalError on DuckDuckGo request failures", state:"open" },
+  { repo:"blueswen/mkdocs-glightbox", num:73, title:"Fix lightbox wrapping of images nested inside existing links", state:"open" },
+  { repo:"SurviveSJTU/SurviveSJTUManual", num:91, title:"docs: 补充面向交大硕士新生的入学、实习与方向选择经验", state:"open" },
+  { repo:"earendil-works/pi", num:12657, title:"Add Google AI Pro support to google-ai-plan provider (follow-up to #12614)", state:"closed" },
+  { repo:"xhh678876/openclaw-sjtu", num:3, title:"feat: 桌面客户端 —— 把 51 个 CLI 子命令封装成图形应用", state:"closed" }
+];
+
+const ISSUES = [
+  { repo:"datawhalechina/handy-multi-agent", num:17, title:"[Bug] MySearchToolkit 捕获请求异常后仍访问未赋值的 results", state:"open" },
+  { repo:"deepseek-ai/DeepSeek-Math-V2", num:20, title:"Proof evaluation fails at startup: undeclared proof_gen_url argument", state:"open" },
+  { repo:"determine123/CompanyAgent-INTERCITY-HACK-2026", num:21, title:"Enterprise pilot P0–P2: durable evidence, Hongdou read-only approval, quote-to-operations workflow", state:"open" },
+  { repo:"poco-ai/Agentero", num:982, title:"fix(release): reject updater asset URLs from other repositories or hosts", state:"closed" },
+  { repo:"BasedHardware/omi", num:20401, title:"[Bounty proposal] CLI rejects non-ASCII developer keys as input errors (US$25 proposed)", state:"closed" },
+  { repo:"adongwanai/AgentGuide", num:168, title:"docs: FAQ 的根目录依赖安装命令指向不存在的 requirements.txt", state:"closed" }
+];
+
+const LANG_COLORS = { Rust:"#dea584", JavaScript:"#f1e05a", Shell:"#89e051", Python:"#3572A5", TypeScript:"#3178c6", Go:"#00ADD8", HTML:"#e34c26", Dart:"#00B4AB", Java:"#b07219", CSS:"#563d7c", Other:"#ededed" };
+const icon = (id, size = 16) => '<svg class="octicon" width="' + size + '" height="' + size + '"><use href="#i-' + id + '"/></svg>';
+
+function renderPinned() {
+  const grid = document.getElementById("pinnedGrid");
+  grid.innerHTML = PROJECTS.filter(p => p.pinned).map(p => [
+    '<article class="repo-card">',
+      '<div class="repo-card-head">', icon("repo",16),
+        '<a class="repo-name" href="',p.url,'" target="_blank" rel="noopener">',p.name,'</a>',
+        '<span class="visibility">Public</span></div>',
+      '<p>',p.desc,'</p>',
+      '<div class="repo-card-foot">',
+        p.lang ? '<span><i class="lang-dot" style="background:'+(LANG_COLORS[p.lang]||LANG_COLORS.Other)+'"></i>'+p.lang+'</span>' : '',
+        '<a href="',p.url,'" target="_blank" rel="noopener">',icon("star",14),' ',p.stars,'</a>',
+        '<a href="',p.url,'" target="_blank" rel="noopener">',icon("fork",14),' ',p.forks,'</a>',
+      '</div></article>'
+  ].join("")).join("");
+}
+
+let activeLang = "all";
+function renderRepos() {
+  const query = document.getElementById("repoSearch").value.trim().toLowerCase();
+  const rows = PROJECTS.filter(p =>
+    (activeLang === "all" || p.lang === activeLang) &&
+    (!query || p.name.toLowerCase().includes(query) || (p.desc || "").toLowerCase().includes(query))
+  );
+  document.getElementById("repoList").innerHTML = rows.map(p => [
+    '<div class="repo-row">',
+      '<a class="name" href="',p.url,'" target="_blank" rel="noopener">',icon("repo",16),' ',p.name,'</a>',
+      '<div class="desc" title="',p.desc,'">',p.desc,'</div>',
+      '<div class="lang">', p.lang ? '<i class="lang-dot" style="background:'+(LANG_COLORS[p.lang]||LANG_COLORS.Other)+'"></i>'+p.lang : '—', '</div>',
+      '<a class="stat" href="',p.url,'" target="_blank" rel="noopener">',icon("star",14),' ',p.stars,'</a>',
+      '<div class="updated">',p.updated,'</div></div>'
+  ].join("")).join("");
+  document.getElementById("emptyState").style.display = rows.length ? "none" : "block";
+  document.getElementById("shownCount").textContent = rows.length;
+}
+
+function renderContributions(items, elementId) {
+  document.getElementById(elementId).innerHTML = items.map(c => [
+    '<div class="contrib-item">',
+      '<div class="contrib-repo">',c.repo,' #',c.num,'</div>',
+      '<div class="contrib-title">',
+        '<a href="https://github.com/',c.repo,'/', c.num===0?'':(elementId==='prList'?'pull/':'issues/'), c.num,'" target="_blank" rel="noopener">',c.title,'</a>',
+        '<span class="state ',c.state,'">',c.state,'</span></div></div>'
+  ].join("")).join("");
+}
+
+document.getElementById("repoSearch").addEventListener("input", renderRepos);
+document.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeLang = btn.dataset.lang;
+  renderRepos();
+}));
+document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  tab.classList.add("active");
+  const target = document.getElementById(tab.dataset.target);
+  if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+}));
+document.getElementById("followBtn").addEventListener("click", e => {
+  const btn = e.currentTarget;
+  const following = btn.textContent.includes("Following");
+  btn.innerHTML = icon("people",16) + " " + (following ? "Follow" : "Following");
+});
+
+renderPinned();
+renderRepos();
+renderContributions(PULL_REQUESTS, "prList");
+renderContributions(ISSUES, "issueList");
+</script>
+</body>
+</html>
